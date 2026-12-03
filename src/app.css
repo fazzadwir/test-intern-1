@@ -1,0 +1,138 @@
+@import "tailwindcss";
+
+/*
+ * ============================================================================
+ * VEKTOROPS GLOBAL DESIGN TOKENS (CSS VARIABLES — FULL DARK THEME)
+ * ============================================================================
+ * Intern Case Study Rule:
+ * Seluruh warna pada UI ini dikontrol secara terpusat melalui CSS variables di
+ * bawah ini. Jangan menulis kode warna hex secara hardcoded di dalam komponen
+ * Svelte (.svelte). Ubah nilai token di :root untuk memodifikasi tema global.
+ * ============================================================================
+ */
+:root {
+	/* 60% — Dominant Neutral Canvas */
+	--color-bg-canvas: #090d16;
+
+	/* 30% — Structural Surfaces & Hairline Borders */
+	--color-bg-surface: #0f172a;
+	--color-bg-subtle: #162033;
+	--color-bg-hover: #1e293b;
+	--color-border-hairline: #1e293b;
+	--color-border-strong: #334155;
+
+	/* Typography Ink Hierarchy */
+	--color-text-primary: #f1f5f9;
+	--color-text-secondary: #cbd5e1;
+	--color-text-muted: #94a3b8;
+
+	/* 10% — Primary Action Accent */
+	--color-accent: #3b82f6;
+	--color-accent-hover: #2563eb;
+	--color-accent-soft: rgba(59, 130, 246, 0.14);
+	--color-accent-contrast: #ffffff;
+
+	/* Semantic Status Colors (Always paired with explicit text labels) */
+	--color-status-nominal: #22c55e;
+	--color-status-nominal-soft: rgba(34, 197, 94, 0.12);
+	--color-status-warning: #f59e0b;
+	--color-status-warning-soft: rgba(245, 158, 11, 0.12);
+	--color-status-critical: #ef4444;
+	--color-status-critical-soft: rgba(239, 68, 68, 0.14);
+
+	/* Data Visualization Series */
+	--color-chart-primary: #3b82f6;
+	--color-chart-secondary: #64748b;
+	--color-chart-grid: #1e293b;
+
+	/* Modal / Drawer Backdrop */
+	--color-overlay-backdrop: rgba(2, 6, 23, 0.72);
+
+	/* Typography Families */
+	--font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+	--font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+	--font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@theme inline {
+	--color-canvas: var(--color-bg-canvas);
+	--color-surface: var(--color-bg-surface);
+	--color-subtle: var(--color-bg-subtle);
+	--color-hover-wash: var(--color-bg-hover);
+	--color-hairline: var(--color-border-hairline);
+	--color-hairline-strong: var(--color-border-strong);
+
+	--color-ink: var(--color-text-primary);
+	--color-ink-secondary: var(--color-text-secondary);
+	--color-ink-muted: var(--color-text-muted);
+
+	--color-accent: var(--color-accent);
+	--color-accent-hover: var(--color-accent-hover);
+	--color-accent-soft: var(--color-accent-soft);
+	--color-accent-contrast: var(--color-accent-contrast);
+
+	--color-nominal: var(--color-status-nominal);
+	--color-nominal-soft: var(--color-status-nominal-soft);
+	--color-warning: var(--color-status-warning);
+	--color-warning-soft: var(--color-status-warning-soft);
+	--color-critical: var(--color-status-critical);
+	--color-critical-soft: var(--color-status-critical-soft);
+
+	--color-chart-primary: var(--color-chart-primary);
+	--color-chart-secondary: var(--color-chart-secondary);
+	--color-chart-grid: var(--color-chart-grid);
+	--color-backdrop: var(--color-overlay-backdrop);
+
+	--font-display: var(--font-display);
+	--font-sans: var(--font-sans);
+	--font-mono: var(--font-mono);
+}
+
+@layer base {
+	html {
+		color-scheme: dark;
+	}
+
+	html,
+	body {
+		background-color: var(--color-bg-canvas);
+		color: var(--color-text-primary);
+		font-family: var(--font-sans);
+		letter-spacing: 0.005em;
+		-webkit-font-smoothing: antialiased;
+		-moz-osx-font-smoothing: grayscale;
+	}
+
+	h1,
+	h2,
+	h3,
+	h4 {
+		font-family: var(--font-display);
+		text-wrap: balance;
+	}
+
+	button,
+	a,
+	input,
+	select,
+	textarea {
+		&:focus-visible {
+			outline: 2px solid var(--color-accent);
+			outline-offset: 2px;
+		}
+	}
+}
+
+.tabular-nums {
+	font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+	}
+}

@@ -1,0 +1,288 @@
+{
+  "services": [
+    {
+      "id": "svc-gateway",
+      "name": "Core API Gateway",
+      "squad": "Core Runtime",
+      "ownerName": "Nadia Kusuma",
+      "ownerId": "tm-nadia",
+      "region": "ap-southeast-1",
+      "uptime": 99.98,
+      "latencyMs": 38,
+      "deploys": 24,
+      "errorRate": 0.02,
+      "status": "Nominal",
+      "lastDeployedAt": "18m ago",
+      "recentNotes": [
+        "Connection pool limits tuned to 512 active sockets",
+        "TLS session resumption enabled across Jakarta POPs"
+      ]
+    },
+    {
+      "id": "svc-auth",
+      "name": "Auth & Session Edge",
+      "squad": "Edge & Auth",
+      "ownerName": "Dimas Pratama",
+      "ownerId": "tm-dimas",
+      "region": "ap-southeast-1",
+      "uptime": 99.94,
+      "latencyMs": 44,
+      "deploys": 16,
+      "errorRate": 0.05,
+      "status": "Nominal",
+      "lastDeployedAt": "2h ago",
+      "recentNotes": [
+        "JWT key rotation completed with zero dropped sessions",
+        "Rate-limit sliding window adjusted for SSO callbacks"
+      ]
+    },
+    {
+      "id": "svc-billing",
+      "name": "Billing Ledger Worker",
+      "squad": "Data & Billing",
+      "ownerName": "Clara Wijaya",
+      "ownerId": "tm-clara",
+      "region": "us-east-1",
+      "uptime": 99.61,
+      "latencyMs": 182,
+      "deploys": 9,
+      "errorRate": 0.34,
+      "status": "Degraded",
+      "lastDeployedAt": "4h ago",
+      "recentNotes": [
+        "Queue consumer lag spiked during monthly invoice batch",
+        "Replica read-scaling threshold lowered to 65% CPU"
+      ]
+    },
+    {
+      "id": "svc-events",
+      "name": "Realtime Event Bus",
+      "squad": "Core Runtime",
+      "ownerName": "Sinta Maharani",
+      "ownerId": "tm-sinta",
+      "region": "ap-southeast-1",
+      "uptime": 99.99,
+      "latencyMs": 21,
+      "deploys": 31,
+      "errorRate": 0.01,
+      "status": "Nominal",
+      "lastDeployedAt": "42m ago",
+      "recentNotes": [
+        "Partition rebalance completed across 12 Kafka brokers",
+        "Zero consumer dead-letter events in last 48 hours"
+      ]
+    },
+    {
+      "id": "svc-webhook",
+      "name": "Webhook Dispatcher",
+      "squad": "Edge & Auth",
+      "ownerName": "Bagas Nugroho",
+      "ownerId": "tm-bagas",
+      "region": "eu-central-1",
+      "uptime": 98.45,
+      "latencyMs": 310,
+      "deploys": 11,
+      "errorRate": 1.48,
+      "status": "Incident",
+      "lastDeployedAt": "1d ago",
+      "recentNotes": [
+        "Retry storm observed from downstream partner timeout",
+        "Circuit breaker tripped on eu-central-1 worker group B"
+      ]
+    },
+    {
+      "id": "svc-search",
+      "name": "Search Index Cluster",
+      "squad": "Data & Billing",
+      "ownerName": "Rafi Ramadhan",
+      "ownerId": "tm-rafi",
+      "region": "ap-southeast-1",
+      "uptime": 99.91,
+      "latencyMs": 64,
+      "deploys": 14,
+      "errorRate": 0.08,
+      "status": "Nominal",
+      "lastDeployedAt": "6h ago",
+      "recentNotes": [
+        "Shard merge cycle finished 14 minutes ahead of window",
+        "Query cache hit ratio holding steady at 91.4%"
+      ]
+    },
+    {
+      "id": "svc-analytics",
+      "name": "Analytics Aggregator",
+      "squad": "Data & Billing",
+      "ownerName": "Clara Wijaya",
+      "ownerId": "tm-clara",
+      "region": "us-east-1",
+      "uptime": 99.78,
+      "latencyMs": 146,
+      "deploys": 12,
+      "errorRate": 0.19,
+      "status": "Degraded",
+      "lastDeployedAt": "9h ago",
+      "recentNotes": [
+        "Hourly rollup job memory usage trending at 82%",
+        "Backfill partition 2026-12-02 queued for off-peak run"
+      ]
+    },
+    {
+      "id": "svc-media",
+      "name": "Asset Pipeline Worker",
+      "squad": "Core Runtime",
+      "ownerName": "Nadia Kusuma",
+      "ownerId": "tm-nadia",
+      "region": "ap-southeast-1",
+      "uptime": 99.96,
+      "latencyMs": 53,
+      "deploys": 19,
+      "errorRate": 0.03,
+      "status": "Nominal",
+      "lastDeployedAt": "3h ago",
+      "recentNotes": [
+        "AVIF encoder workers upgraded to parallel batch pool",
+        "CDN cache invalidation p95 holding under 900ms"
+      ]
+    }
+  ],
+  "incidents": [
+    {
+      "id": "INC-408",
+      "title": "Webhook retry queue saturation in eu-central-1",
+      "serviceId": "svc-webhook",
+      "serviceName": "Webhook Dispatcher",
+      "severity": "High",
+      "assignee": "Bagas Nugroho",
+      "openedAt": "27m ago",
+      "status": "Open",
+      "summary": "Downstream partner endpoint returned 504 timeouts for 14 minutes, causing exponential retry queues to exceed worker concurrency."
+    },
+    {
+      "id": "INC-407",
+      "title": "Monthly invoice batch latency elevation",
+      "serviceId": "svc-billing",
+      "serviceName": "Billing Ledger Worker",
+      "severity": "Medium",
+      "assignee": "Clara Wijaya",
+      "openedAt": "3h ago",
+      "status": "Open",
+      "summary": "Batch reconciliation queries contended with primary ledger writes; read replica offloading mitigated customer checkout delay."
+    },
+    {
+      "id": "INC-406",
+      "title": "Rollup compaction memory pressure",
+      "serviceId": "svc-analytics",
+      "serviceName": "Analytics Aggregator",
+      "severity": "Low",
+      "assignee": "Rafi Ramadhan",
+      "openedAt": "8h ago",
+      "status": "Open",
+      "summary": "High-cardinality tenant grouping increased heap allocation during hourly window aggregation."
+    },
+    {
+      "id": "INC-405",
+      "title": "Short-lived edge TLS handshake spike",
+      "serviceId": "svc-auth",
+      "serviceName": "Auth & Session Edge",
+      "severity": "Medium",
+      "assignee": "Dimas Pratama",
+      "openedAt": "1d ago",
+      "status": "Resolved",
+      "summary": "Resolved after deploying session ticket cache warm-up across Singapore edge nodes."
+    }
+  ],
+  "team": [
+    {
+      "id": "tm-nadia",
+      "name": "Nadia Kusuma",
+      "role": "Staff Platform Engineer",
+      "squad": "Core Runtime",
+      "initials": "NK",
+      "allocationPct": 84,
+      "openReviews": 4,
+      "onCall": true,
+      "weeklyDeploys": 18
+    },
+    {
+      "id": "tm-dimas",
+      "name": "Dimas Pratama",
+      "role": "Site Reliability Lead",
+      "squad": "Edge & Auth",
+      "initials": "DP",
+      "allocationPct": 92,
+      "openReviews": 6,
+      "onCall": true,
+      "weeklyDeploys": 14
+    },
+    {
+      "id": "tm-clara",
+      "name": "Clara Wijaya",
+      "role": "Engineering Manager",
+      "squad": "Data & Billing",
+      "initials": "CW",
+      "allocationPct": 76,
+      "openReviews": 3,
+      "onCall": false,
+      "weeklyDeploys": 9
+    },
+    {
+      "id": "tm-rafi",
+      "name": "Rafi Ramadhan",
+      "role": "Backend Engineer",
+      "squad": "Data & Billing",
+      "initials": "RR",
+      "allocationPct": 88,
+      "openReviews": 5,
+      "onCall": false,
+      "weeklyDeploys": 12
+    },
+    {
+      "id": "tm-sinta",
+      "name": "Sinta Maharani",
+      "role": "Frontend Systems Engineer",
+      "squad": "Core Runtime",
+      "initials": "SM",
+      "allocationPct": 71,
+      "openReviews": 2,
+      "onCall": false,
+      "weeklyDeploys": 16
+    },
+    {
+      "id": "tm-bagas",
+      "name": "Bagas Nugroho",
+      "role": "Infrastructure Engineer",
+      "squad": "Edge & Auth",
+      "initials": "BN",
+      "allocationPct": 95,
+      "openReviews": 7,
+      "onCall": false,
+      "weeklyDeploys": 11
+    }
+  ],
+  "throughputByRange": {
+    "7d": [
+      { "label": "Thu", "deploys": 16, "incidents": 1, "successRate": 98.4 },
+      { "label": "Fri", "deploys": 22, "incidents": 0, "successRate": 100 },
+      { "label": "Sat", "deploys": 9, "incidents": 0, "successRate": 100 },
+      { "label": "Sun", "deploys": 7, "incidents": 0, "successRate": 100 },
+      { "label": "Mon", "deploys": 25, "incidents": 1, "successRate": 96.0 },
+      { "label": "Tue", "deploys": 29, "incidents": 0, "successRate": 100 },
+      { "label": "Wed", "deploys": 28, "incidents": 1, "successRate": 96.4 }
+    ],
+    "14d": [
+      { "label": "D1", "deploys": 14, "incidents": 1, "successRate": 92.8 },
+      { "label": "D3", "deploys": 19, "incidents": 0, "successRate": 100 },
+      { "label": "D5", "deploys": 21, "incidents": 0, "successRate": 100 },
+      { "label": "D7", "deploys": 18, "incidents": 1, "successRate": 94.4 },
+      { "label": "D9", "deploys": 24, "incidents": 0, "successRate": 100 },
+      { "label": "D11", "deploys": 27, "incidents": 1, "successRate": 96.3 },
+      { "label": "D14", "deploys": 31, "incidents": 1, "successRate": 96.8 }
+    ],
+    "30d": [
+      { "label": "W1", "deploys": 92, "incidents": 3, "successRate": 96.7 },
+      { "label": "W2", "deploys": 108, "incidents": 2, "successRate": 98.1 },
+      { "label": "W3", "deploys": 115, "incidents": 1, "successRate": 99.1 },
+      { "label": "W4", "deploys": 136, "incidents": 3, "successRate": 97.8 }
+    ]
+  }
+}

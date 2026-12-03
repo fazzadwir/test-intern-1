@@ -1,0 +1,6 @@
+{
+  "name": "VektorOps — SvelteKit Intern Case Study",
+  "description": "SaaS Operations and Team Analytics dashboard built with SvelteKit and Svelte 5 Runes for testing CSS variable theming, file-based routing, and Git workflows.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

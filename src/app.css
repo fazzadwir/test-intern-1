@@ -2,34 +2,32 @@
 
 /*
  * ============================================================================
- * VEKTOROPS GLOBAL DESIGN TOKENS (CSS VARIABLES — FULL DARK THEME)
+ * VEKTOROPS GLOBAL DESIGN TOKENS (CSS VARIABLES — KUNCI JAWABAN DARK THEME)
  * ============================================================================
- * Intern Case Study Rule:
- * Seluruh warna pada UI ini dikontrol secara terpusat melalui CSS variables di
- * bawah ini. Jangan menulis kode warna hex secara hardcoded di dalam komponen
- * Svelte (.svelte). Ubah nilai token di :root untuk memodifikasi tema global.
+ * Contoh solusi Soal 3: Mengubah tema warna aplikasi menjadi Dark Emerald-Teal
+ * sepenuhnya melalui CSS variables terpusat di :root tanpa mengubah komponen.
  * ============================================================================
  */
 :root {
 	/* 60% — Dominant Neutral Canvas */
-	--color-bg-canvas: #090d16;
+	--color-bg-canvas: #070b12;
 
 	/* 30% — Structural Surfaces & Hairline Borders */
-	--color-bg-surface: #0f172a;
-	--color-bg-subtle: #162033;
-	--color-bg-hover: #1e293b;
-	--color-border-hairline: #1e293b;
-	--color-border-strong: #334155;
+	--color-bg-surface: #0e1522;
+	--color-bg-subtle: #152033;
+	--color-bg-hover: #1c2a42;
+	--color-border-hairline: #1c283d;
+	--color-border-strong: #2f405c;
 
 	/* Typography Ink Hierarchy */
 	--color-text-primary: #f1f5f9;
 	--color-text-secondary: #cbd5e1;
 	--color-text-muted: #94a3b8;
 
-	/* 10% — Primary Action Accent */
-	--color-accent: #3b82f6;
-	--color-accent-hover: #2563eb;
-	--color-accent-soft: rgba(59, 130, 246, 0.14);
+	/* 10% — Primary Action Accent (Soal 3 Theme Shift: Teal) */
+	--color-accent: #0d9488;
+	--color-accent-hover: #0f766e;
+	--color-accent-soft: rgba(20, 184, 166, 0.14);
 	--color-accent-contrast: #ffffff;
 
 	/* Semantic Status Colors (Always paired with explicit text labels) */
@@ -41,9 +39,9 @@
 	--color-status-critical-soft: rgba(239, 68, 68, 0.14);
 
 	/* Data Visualization Series */
-	--color-chart-primary: #3b82f6;
+	--color-chart-primary: #14b8a6;
 	--color-chart-secondary: #64748b;
-	--color-chart-grid: #1e293b;
+	--color-chart-grid: #1c283d;
 
 	/* Modal / Drawer Backdrop */
 	--color-overlay-backdrop: rgba(2, 6, 23, 0.72);

@@ -25,24 +25,6 @@
 	function handleSort(field: SortField) {
 		opsStore.toggleSort(field);
 	}
-
-	function handlePatternATeamShortcut(event: MouseEvent) {
-		event.preventDefault();
-		opsStore.showDisconnectedNotice(
-			'Team Roster',
-			'/team',
-			'Halaman roster tim sudah tersedia di proyek. Sambungkan tautan ini menggunakan routing SvelteKit.'
-		);
-	}
-
-	function handlePatternAAnalyticsShortcut(event: MouseEvent) {
-		event.preventDefault();
-		opsStore.showDisconnectedNotice(
-			'Deep Analytics',
-			'/analytics',
-			'Halaman analytics sudah tersedia di proyek. Sambungkan tautan ini menggunakan routing SvelteKit.'
-		);
-	}
 </script>
 
 <svelte:head>
@@ -147,10 +129,8 @@
 					</p>
 				</div>
 
-				<!-- TODO(intern): Hubungkan shortcut ini ke route analytics -->
 				<a
-					href="#todo-analytics"
-					onclick={handlePatternAAnalyticsShortcut}
+					href="/analytics"
 					class="inline-flex items-center gap-1.5 text-xs font-medium text-accent hover:text-accent-hover whitespace-nowrap shrink-0"
 				>
 					<span>Open Analytics</span>
@@ -211,10 +191,8 @@
 			</div>
 
 			<div class="mt-6 border-t border-hairline pt-4">
-				<!-- TODO(intern): Hubungkan shortcut ini ke route team -->
 				<a
-					href="#todo-team"
-					onclick={handlePatternATeamShortcut}
+					href="/team"
 					class="inline-flex items-center gap-1.5 text-xs font-medium text-accent hover:text-accent-hover"
 				>
 					<span>View Full Roster ({opsStore.team.length} engineers)</span>
